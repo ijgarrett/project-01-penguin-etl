@@ -1,0 +1,45 @@
+# Optional extra: run the pipeline next to a MySQL container and load the
+# summary into the table penguins.species_island_summary.
+#
+#   cp .env.example .env            # then change the passwords in .env
+#   docker compose run --rm --build etl
+#
+# Credentials come from .env (see .env.example). The MySQL data lives in the
+# named volume mysql-data, so it survives "docker compose down".
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DBNAME:?set DBNAME in .env}
+      MYSQL_USER: ${DBUSER:?set DBUSER in .env}
+      MYSQL_PASSWORD: ${DBPASS:?set DBPASS in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # Healthy only once the application user can log in to its database.
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" -e 'SELECT 1' \"$$MYSQL_DATABASE\""]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  etl:
+    build: .
+    image: penguin-etl:1.0.0
+    depends_on:
+      db:
+        condition: service_healthy
+    # Only the variables the pipeline needs; the root password stays with db.
+    environment:
+      DBHOST: db
+      DBPORT: "3306"
+      DBUSER: ${DBUSER}
+      DBPASS: ${DBPASS}
+      DBNAME: ${DBNAME}
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
+
+volumes:
+  mysql-data:

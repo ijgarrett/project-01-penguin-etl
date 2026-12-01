@@ -1,0 +1,5 @@
+source_line,species,island,body_mass_g,rejection_reason
+4,Adelie,Torgersen,NA,missing body_mass_g
+8,Gentoo,Biscoe,heavy,non-numeric body_mass_g
+10,Chinstrap,Dream,-3900,non-positive body_mass_g
+11,,Dream,3525,missing species

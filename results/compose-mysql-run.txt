@@ -1,0 +1,32 @@
+$ cp .env.example .env   # then changed both passwords
+$ docker compose run --rm --build etl
+ Network project-01-penguin-etl_default Creating 
+ Volume project-01-penguin-etl_mysql-data Creating 
+ Volume project-01-penguin-etl_mysql-data Creating 
+ Network project-01-penguin-etl_default Creating 
+ Volume project-01-penguin-etl_mysql-data Created 
+ Volume project-01-penguin-etl_mysql-data Created 
+ Network project-01-penguin-etl_default Created 
+ Network project-01-penguin-etl_default Created 
+ Container project-01-penguin-etl-db-1 Creating 
+ Container project-01-penguin-etl-db-1 Created 
+ Container project-01-penguin-etl-db-1 Starting 
+ Container project-01-penguin-etl-db-1 Started 
+ Image penguin-etl:1.0.0 Building 
+ Image penguin-etl:1.0.0 Built 
+ Container project-01-penguin-etl-db-1 Waiting 
+ Container project-01-penguin-etl-db-1 Healthy 
+ Container project-01-penguin-etl-etl-run-15667d9f39d0 Creating 
+ Container project-01-penguin-etl-etl-run-15667d9f39d0 Created 
+2026-12-01T20:12:18 INFO penguin_etl: MySQL load enabled: db:3306/penguins
+2026-12-01T20:12:18 INFO penguin_etl.extract: Extracted 344 records from data/penguins.csv
+2026-12-01T20:12:18 WARNING penguin_etl.transform: Rejected 2 record(s): missing body_mass_g
+2026-12-01T20:12:18 INFO penguin_etl.transform: Transformed 342 valid records into 5 summary rows (2 rejected)
+2026-12-01T20:12:18 INFO penguin_etl.load: Wrote 5 rows to output/summary.csv
+2026-12-01T20:12:18 INFO penguin_etl.load: Wrote 2 rows to output/rejected_records.csv
+2026-12-01T20:12:18 INFO penguin_etl.load: Loaded 5 rows into penguins.species_island_summary on db
+2026-12-01T20:12:18 INFO penguin_etl.load: Wrote output/metrics.json
+2026-12-01T20:12:18 INFO penguin_etl: Run metrics: read=344 valid=342 rejected=2 summary_rows_written=5 database_rows_written=5 elapsed=0.086s
+2026-12-01T20:12:18 INFO penguin_etl: Stage timings: extract=0.003s, transform=0.012s, load=0.070s
+2026-12-01T20:12:18 INFO penguin_etl: Pipeline finished; results are in /app/output
+exit status: 0

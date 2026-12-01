@@ -1,0 +1,30 @@
+$ docker compose exec db sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" -t -e "SELECT species, island, penguin_count, mean_body_mass_kg FROM species_island_summary ORDER BY species, island; SHOW CREATE TABLE species_island_summary\G"'
++-----------+-----------+---------------+-------------------+
+| species   | island    | penguin_count | mean_body_mass_kg |
++-----------+-----------+---------------+-------------------+
+| Adelie    | Biscoe    |            44 |             3.710 |
+| Adelie    | Dream     |            56 |             3.688 |
+| Adelie    | Torgersen |            51 |             3.706 |
+| Chinstrap | Dream     |            68 |             3.733 |
+| Gentoo    | Biscoe    |           123 |             5.076 |
++-----------+-----------+---------------+-------------------+
+*************************** 1. row ***************************
+       Table: species_island_summary
+Create Table: CREATE TABLE `species_island_summary` (
+  `species` varchar(32) NOT NULL,
+  `island` varchar(32) NOT NULL,
+  `penguin_count` int NOT NULL,
+  `mean_body_mass_kg` decimal(6,3) NOT NULL,
+  PRIMARY KEY (`species`,`island`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+# Rerun: the table is replaced in one transaction, so it still has 5 rows
+$ docker compose run --rm etl
+2026-12-01T20:12:24 INFO penguin_etl.load: Loaded 5 rows into penguins.species_island_summary on db
+2026-12-01T20:12:24 INFO penguin_etl: Run metrics: read=344 valid=342 rejected=2 summary_rows_written=5 database_rows_written=5 elapsed=0.056s
+$ docker compose exec db sh -c 'mysql ... -e "SELECT COUNT(*) AS row_count FROM species_island_summary"'
++-----------+
+| row_count |
++-----------+
+|         5 |
++-----------+

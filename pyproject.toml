@@ -1,0 +1,24 @@
+[project]
+name = "penguin-etl"
+version = "1.0.0"
+description = "Containerized ETL pipeline: average Palmer Penguins body mass by species and island"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=2.2",
+    "sqlalchemy>=2.0",
+    "mysql-connector-python>=9.0",
+]
+
+[dependency-groups]
+# Installed in the image too, so the test suite can run inside the container.
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# The container runs as a non-root user that cannot write a cache into /app.
+addopts = "-v -p no:cacheprovider"

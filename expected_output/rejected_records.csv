@@ -1,0 +1,3 @@
+source_line,species,island,body_mass_g,rejection_reason
+5,Adelie,Torgersen,NA,missing body_mass_g
+273,Gentoo,Biscoe,NA,missing body_mass_g

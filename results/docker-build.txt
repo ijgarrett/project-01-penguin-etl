@@ -1,0 +1,97 @@
+$ docker build -t penguin-etl:1.0.0 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.51kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.4s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.18
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 237B done
+#4 DONE 0.0s
+
+#5 FROM ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc
+#5 resolve ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc 0.0s done
+#5 CACHED
+
+#6 [stage-0  1/11] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 13.55kB done
+#7 DONE 0.0s
+
+#8 [stage-0  2/11] COPY --from=ghcr.io/astral-sh/uv:0.12.18 /uv /bin/uv
+#8 DONE 0.1s
+
+#9 [stage-0  3/11] RUN useradd --create-home app
+#9 DONE 0.3s
+
+#10 [stage-0  4/11] WORKDIR /app
+#10 DONE 0.1s
+
+#11 [stage-0  5/11] COPY pyproject.toml uv.lock ./
+#11 DONE 0.1s
+
+#12 [stage-0  6/11] RUN uv sync --frozen --no-install-project --no-cache
+#12 0.504 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+#12 0.504 Creating virtual environment at: .venv
+#12 0.704 Downloading numpy (15.0MiB)
+#12 0.705 Downloading pygments (1.2MiB)
+#12 0.705 Downloading mysql-connector-python (20.5MiB)
+#12 0.707 Downloading sqlalchemy (4.5MiB)
+#12 0.707 Downloading pandas (11.4MiB)
+#12 1.302  Downloaded pygments
+#12 2.447  Downloaded sqlalchemy
+#12 4.343  Downloaded pandas
+#12 5.185  Downloaded numpy
+#12 5.816  Downloaded mysql-connector-python
+#12 5.817 Prepared 12 packages in 5.30s
+#12 5.923 Installed 12 packages in 104ms
+#12 5.923  + iniconfig==2.3.1
+#12 5.923  + mysql-connector-python==26.10.0
+#12 5.923  + numpy==2.5.5
+#12 5.923  + packaging==26.4
+#12 5.923  + pandas==3.1.2
+#12 5.923  + pluggy==1.7.0
+#12 5.923  + pygments==2.21.0
+#12 5.923  + pytest==9.2.0
+#12 5.923  + python-dateutil==4.0.0
+#12 5.923  + sqlalchemy==2.1.9
+#12 5.923  + typing-extensions==4.16.0
+#12 5.923  + tzdata==2026.6
+#12 DONE 6.0s
+
+#13 [stage-0  7/11] COPY src/ ./src/
+#13 DONE 0.1s
+
+#14 [stage-0  8/11] COPY tests/ ./tests/
+#14 DONE 0.1s
+
+#15 [stage-0  9/11] COPY data/ ./data/
+#15 DONE 0.1s
+
+#16 [stage-0 10/11] COPY expected_output/ ./expected_output/
+#16 DONE 0.1s
+
+#17 [stage-0 11/11] RUN mkdir -p /app/output && chown app:app /app/output
+#17 DONE 0.4s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 8.3s done
+#18 exporting manifest sha256:54144c82f1270f97bca035e872731ec4ad97ee572be426d51343db8e6dab1ff2 0.0s done
+#18 exporting config sha256:51b4cb46fee9a0ab562af2ea302c4cea512e6b0b76d8c6045ccab392e5563a85 done
+#18 exporting attestation manifest sha256:4ada5b1341a023a5411f79229f35fae9d62c124bb7551055e968a0c631b2dda1 0.0s done
+#18 exporting manifest list sha256:f583a5f48694022ac83f560e649826c0d19f950c17ed8abf7412ae646d4c20c6 0.0s done
+#18 naming to docker.io/library/penguin-etl:1.0.0 done
+#18 unpacking to docker.io/library/penguin-etl:1.0.0
+#18 unpacking to docker.io/library/penguin-etl:1.0.0 2.6s done
+#18 DONE 11.0s
+exit status: 0

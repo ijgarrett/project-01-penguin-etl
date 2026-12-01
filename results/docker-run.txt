@@ -1,0 +1,55 @@
+$ ls -A output/   # before the run
+.gitkeep
+
+$ docker run --rm -v "$(pwd)/data:/app/data:ro" -v "$(pwd)/output:/app/output" penguin-etl:1.0.0
+2026-12-01T20:11:36 INFO penguin_etl: DBHOST is not set: skipping the optional MySQL load
+2026-12-01T20:11:36 INFO penguin_etl.extract: Extracted 344 records from data/penguins.csv
+2026-12-01T20:11:36 WARNING penguin_etl.transform: Rejected 2 record(s): missing body_mass_g
+2026-12-01T20:11:36 INFO penguin_etl.transform: Transformed 342 valid records into 5 summary rows (2 rejected)
+2026-12-01T20:11:36 INFO penguin_etl.load: Wrote 5 rows to output/summary.csv
+2026-12-01T20:11:36 INFO penguin_etl.load: Wrote 2 rows to output/rejected_records.csv
+2026-12-01T20:11:36 INFO penguin_etl.load: Wrote output/metrics.json
+2026-12-01T20:11:36 INFO penguin_etl: Run metrics: read=344 valid=342 rejected=2 summary_rows_written=5 database_rows_written=skipped elapsed=0.040s
+2026-12-01T20:11:36 INFO penguin_etl: Stage timings: extract=0.004s, transform=0.027s, load=0.008s
+2026-12-01T20:11:36 INFO penguin_etl: Pipeline finished; results are in /app/output
+exit status: 0
+
+$ docker ps -a --filter ancestor=penguin-etl:1.0.0   # the container is gone
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ ls -l output/   # the files persist on the host
+total 12
+-rw-r--r-- 1 isaia isaia 404 Dec  1 15:11 metrics.json
+-rw-r--r-- 1 isaia isaia 139 Dec  1 15:11 rejected_records.csv
+-rw-r--r-- 1 isaia isaia 167 Dec  1 15:11 summary.csv
+
+$ cat output/summary.csv
+species,island,penguin_count,mean_body_mass_kg
+Adelie,Biscoe,44,3.710
+Adelie,Dream,56,3.688
+Adelie,Torgersen,51,3.706
+Chinstrap,Dream,68,3.733
+Gentoo,Biscoe,123,5.076
+
+$ cat output/metrics.json
+{
+  "input_file": "data/penguins.csv",
+  "started_at_utc": "2026-12-01T20:11:36+00:00",
+  "records_read": 344,
+  "records_valid": 342,
+  "records_rejected": 2,
+  "rejection_reasons": {
+    "missing body_mass_g": 2
+  },
+  "summary_rows_written": 5,
+  "database_rows_written": null,
+  "stage_seconds": {
+    "extract": 0.0043,
+    "transform": 0.0268,
+    "load": 0.0081
+  },
+  "elapsed_seconds": 0.0401
+}
+
+$ diff output/summary.csv expected_output/summary.csv && echo "summary.csv matches expected_output/summary.csv"
+summary.csv matches expected_output/summary.csv

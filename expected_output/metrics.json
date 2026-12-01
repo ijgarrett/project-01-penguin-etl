@@ -1,0 +1,18 @@
+{
+  "input_file": "data/penguins.csv",
+  "started_at_utc": "2026-12-01T20:01:35+00:00",
+  "records_read": 344,
+  "records_valid": 342,
+  "records_rejected": 2,
+  "rejection_reasons": {
+    "missing body_mass_g": 2
+  },
+  "summary_rows_written": 5,
+  "database_rows_written": null,
+  "stage_seconds": {
+    "extract": 0.0023,
+    "transform": 0.0121,
+    "load": 0.0041
+  },
+  "elapsed_seconds": 0.0189
+}

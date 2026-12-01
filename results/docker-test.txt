@@ -1,0 +1,33 @@
+$ docker run --rm --entrypoint pytest penguin-etl:1.0.0
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /app/.venv/bin/python
+rootdir: /app
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 22 items
+
+tests/test_etl.py::test_extraction_sample_gives_10_records_with_required_fields_only PASSED [  4%]
+tests/test_etl.py::test_extraction_keeps_values_as_text_including_na_marker PASSED [  9%]
+tests/test_etl.py::test_extraction_full_dataset_has_344_records PASSED   [ 13%]
+tests/test_etl.py::test_extraction_missing_column_raises_clear_error PASSED [ 18%]
+tests/test_etl.py::test_extraction_missing_file_raises_file_not_found PASSED [ 22%]
+tests/test_etl.py::test_transformation_converts_grams_to_kilograms PASSED [ 27%]
+tests/test_etl.py::test_transformation_text_mass_becomes_float PASSED    [ 31%]
+tests/test_etl.py::test_transformation_summary_counts_and_mean_mass_per_group PASSED [ 36%]
+tests/test_etl.py::test_transformation_mean_is_rounded_to_three_decimals PASSED [ 40%]
+tests/test_etl.py::test_transformation_sample_summary_values PASSED      [ 45%]
+tests/test_etl.py::test_invalid_rows_are_rejected_with_specific_reasons PASSED [ 50%]
+tests/test_etl.py::test_invalid_missing_markers_are_case_insensitive PASSED [ 54%]
+tests/test_etl.py::test_invalid_sample_rows_are_excluded_from_the_mean PASSED [ 59%]
+tests/test_etl.py::test_invalid_all_rows_rejected_gives_empty_summary_with_header PASSED [ 63%]
+tests/test_etl.py::test_loading_csv_has_expected_header_and_rows PASSED  [ 68%]
+tests/test_etl.py::test_loading_database_table_contains_summary_and_rerun_replaces_rows PASSED [ 72%]
+tests/test_etl.py::test_loading_database_is_skipped_without_dbhost PASSED [ 77%]
+tests/test_etl.py::test_loading_database_url_is_built_from_environment_variables PASSED [ 81%]
+tests/test_etl.py::test_loading_database_incomplete_config_raises_clear_error PASSED [ 86%]
+tests/test_etl.py::test_pipeline_sample_produces_expected_output_files PASSED [ 90%]
+tests/test_etl.py::test_pipeline_full_dataset_matches_committed_expected_output PASSED [ 95%]
+tests/test_etl.py::test_pipeline_command_line_succeeds_and_fails_with_exit_codes PASSED [100%]
+
+============================== 22 passed in 3.33s ==============================
+exit status: 0

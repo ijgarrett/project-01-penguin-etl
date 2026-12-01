@@ -1,0 +1,15 @@
+# Keep the build context small and free of secrets and generated files.
+.git/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.aws/
+*.pem
+output/
+results/
+assets/
+docs/
+*.pdf
+*:Zone.Identifier

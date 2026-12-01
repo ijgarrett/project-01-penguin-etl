@@ -1,0 +1,28 @@
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Pipeline output is generated on every run; keep only the empty folder.
+# A committed copy of the expected result is in expected_output/.
+output/*
+!output/.gitkeep
+
+# Secrets: never commit credentials, tokens, or private keys
+.env
+.aws/
+*credentials*
+*.pem
+
+# Editor, OS, and Windows download artifacts
+.vscode/
+.idea/
+.DS_Store
+*:Zone.Identifier
+
+# Course handout (not ours to redistribute)
+Data Project 1 - build containerized ETL pipeline.pdf
+
+# Container image archives (images live in a registry, not in git)
+*.tar

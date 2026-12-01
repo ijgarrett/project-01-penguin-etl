@@ -1,0 +1,10 @@
+# Negative check: mount one deliberately failing test (a temporary file outside the repo) next to the real ones
+$ cat test_fail.py
+def test_deliberately_wrong():
+    assert 3.71 == 3.70, "expected failure"
+$ docker run --rm -v "$PWD/test_fail.py:/app/tests/test_fail.py:ro" --entrypoint pytest penguin-etl:1.0.0 -q
+tests/test_fail.py:2: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fail.py::test_deliberately_wrong - AssertionError: expected...
+========================= 1 failed, 22 passed in 3.17s =========================
+exit status: 1
