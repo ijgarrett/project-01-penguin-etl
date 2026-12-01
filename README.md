@@ -127,7 +127,7 @@ To use another MySQL server, such as the Class 04 RDS instance, set its host and
 | Run metrics (read, rejected, written, elapsed time) | Done | [`results/docker-run.txt`](results/docker-run.txt), [`expected_output/metrics.json`](expected_output/metrics.json) |
 | Load into MySQL with credentials from env vars and `.env.example` | Done | [`results/compose-mysql-run.txt`](results/compose-mysql-run.txt), [`results/mysql-query.txt`](results/mysql-query.txt) |
 | Image `ghcr.io/ijgarrett/penguin-etl:1.0.0` on GitHub Container Registry ([public package](https://github.com/users/ijgarrett/packages/container/package/penguin-etl)) | Done | [`results/ghcr-image.txt`](results/ghcr-image.txt), [`results/ghcr-run.txt`](results/ghcr-run.txt) (run while logged out, with no local image) |
-| Cloud run on an EC2 instance | See guide | `results/ec2-run.txt`, `results/ec2-output/` |
+| Cloud run on an EC2 instance | Not attempted (extra credit is capped at 15; steps kept in the guide) | — |
 
 The steps for every item are in [`docs/EXTRA_CREDIT.md`](docs/EXTRA_CREDIT.md).
 

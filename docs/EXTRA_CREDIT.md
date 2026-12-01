@@ -7,7 +7,7 @@ The project allows up to 15 extra-credit points. This repository targets four it
 | Run metrics: records read, rejected, written, elapsed time | +5 | Done | Log lines in [`results/docker-run.txt`](../results/docker-run.txt), [`expected_output/metrics.json`](../expected_output/metrics.json) |
 | Load into a database (MySQL), credentials from env vars, `.env.example` | +5 | Done | [`results/compose-mysql-run.txt`](../results/compose-mysql-run.txt), [`results/mysql-query.txt`](../results/mysql-query.txt), [`results/metrics-with-mysql.json`](../results/metrics-with-mysql.json) |
 | Image on GitHub Container Registry with a version tag | +5 | Done | [`results/ghcr-image.txt`](../results/ghcr-image.txt), [`results/ghcr-run.txt`](../results/ghcr-run.txt) |
-| Cloud execution on EC2 | +5 | Steps below | `results/ec2-run.txt`, `results/ec2-output/`, `results/ec2-console.png` |
+| Cloud execution on EC2 | +5 | Not attempted (cap reached); steps kept below | — |
 
 Run every command from the top directory of the repository unless a step says otherwise.
 
@@ -85,7 +85,7 @@ Rebuild the local image afterwards with `docker build -t penguin-etl:1.0.0 .` if
 
 ---
 
-## 4. Run on an EC2 instance (you run this)
+## 4. Run on an EC2 instance (optional, not attempted)
 
 This follows Lab 07 (AWS Academy Learner Lab, `us-east-1`, key `vockey`, security group `launch-wizard-1`, Ubuntu on `t3.micro`). The instance only needs Docker and internet access; it uses no other AWS services, so it needs no instance profile. Push this repository to GitHub first (see the README), so the instance can clone it.
 
