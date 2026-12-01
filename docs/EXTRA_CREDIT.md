@@ -6,7 +6,7 @@ The project allows up to 15 extra-credit points. This repository targets four it
 |---|---|---|---|
 | Run metrics: records read, rejected, written, elapsed time | +5 | Done | Log lines in [`results/docker-run.txt`](../results/docker-run.txt), [`expected_output/metrics.json`](../expected_output/metrics.json) |
 | Load into a database (MySQL), credentials from env vars, `.env.example` | +5 | Done | [`results/compose-mysql-run.txt`](../results/compose-mysql-run.txt), [`results/mysql-query.txt`](../results/mysql-query.txt), [`results/metrics-with-mysql.json`](../results/metrics-with-mysql.json) |
-| Image on GitHub Container Registry with a version tag | +5 | Steps below | `results/ghcr-image.txt`, `results/ghcr-run.txt`, `results/ghcr-package.png` |
+| Image on GitHub Container Registry with a version tag | +5 | Done | [`results/ghcr-image.txt`](../results/ghcr-image.txt), [`results/ghcr-run.txt`](../results/ghcr-run.txt) |
 | Cloud execution on EC2 | +5 | Steps below | `results/ec2-run.txt`, `results/ec2-output/`, `results/ec2-console.png` |
 
 Run every command from the top directory of the repository unless a step says otherwise.
@@ -43,7 +43,9 @@ docker run --rm --env-file .env -v "$(pwd)/data:/app/data:ro" -v "$(pwd)/output:
 
 ---
 
-## 3. Publish the image to GitHub Container Registry (you run this)
+## 3. Publish the image to GitHub Container Registry (done)
+
+Published as [`ghcr.io/ijgarrett/penguin-etl:1.0.0`](https://github.com/users/ijgarrett/packages/container/package/penguin-etl), public and linked to this repository. These are the steps used, for rebuilding a new version.
 
 You need a GitHub **personal access token (classic)** with the `write:packages` scope, as in Lab 09, Step 5. If you still have the token from Class 09 or Lab 09, reuse it.
 
@@ -78,7 +80,6 @@ mkdir -p output
 
 - `results/ghcr-image.txt`: the image name `ghcr.io/ijgarrett/penguin-etl:1.0.0` with its digest
 - `results/ghcr-run.txt`: the pipeline log and summary from the pulled image, while logged out
-- `results/ghcr-package.png`: a screenshot of the package page showing **Public**, the `1.0.0` tag, and the link to this repository
 
 Rebuild the local image afterwards with `docker build -t penguin-etl:1.0.0 .` if you deleted it.
 

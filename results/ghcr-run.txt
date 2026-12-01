@@ -1,0 +1,67 @@
+$ docker run --rm -v "$(pwd)/data:/app/data:ro" -v "$(pwd)/output:/app/output" ghcr.io/ijgarrett/penguin-etl:1.0.0
+Unable to find image 'ghcr.io/ijgarrett/penguin-etl:1.0.0' locally
+1.0.0: Pulling from ijgarrett/penguin-etl
+3b257888febe: Pulling fs layer
+767f53797c97: Pulling fs layer
+c088b11f575c: Pulling fs layer
+3945f5309420: Pulling fs layer
+315e4ea0007e: Pulling fs layer
+0883dda27b9f: Pulling fs layer
+590ddc2f5556: Pulling fs layer
+97c4dc77441d: Pulling fs layer
+346f66d9d4a8: Pulling fs layer
+55be0f6dd32a: Pulling fs layer
+a5d4d6f27d0e: Pulling fs layer
+7f359f0a9764: Pulling fs layer
+0a69011ed158: Pulling fs layer
+40748add9f4f: Pulling fs layer
+315e4ea0007e: Already exists
+0883dda27b9f: Already exists
+55be0f6dd32a: Already exists
+3b257888febe: Already exists
+97c4dc77441d: Already exists
+346f66d9d4a8: Already exists
+767f53797c97: Already exists
+a5d4d6f27d0e: Already exists
+0a69011ed158: Already exists
+40748add9f4f: Already exists
+c088b11f575c: Already exists
+590ddc2f5556: Already exists
+7f359f0a9764: Already exists
+3945f5309420: Already exists
+44136fa355b3: Download complete
+04168504ee77: Download complete
+40748add9f4f: Pull complete
+0a69011ed158: Pull complete
+3b257888febe: Pull complete
+c088b11f575c: Pull complete
+315e4ea0007e: Pull complete
+3945f5309420: Pull complete
+0883dda27b9f: Pull complete
+590ddc2f5556: Pull complete
+55be0f6dd32a: Pull complete
+97c4dc77441d: Pull complete
+346f66d9d4a8: Pull complete
+a5d4d6f27d0e: Pull complete
+7f359f0a9764: Pull complete
+767f53797c97: Pull complete
+Digest: sha256:853a63f2a2adbbc16b1e0773ac1f36e28b998c5b30f4c0ed7b572e4f0740e1ab
+Status: Downloaded newer image for ghcr.io/ijgarrett/penguin-etl:1.0.0
+2026-12-01T21:37:24 INFO penguin_etl: DBHOST is not set: skipping the optional MySQL load
+2026-12-01T21:37:24 INFO penguin_etl.extract: Extracted 344 records from data/penguins.csv
+2026-12-01T21:37:24 WARNING penguin_etl.transform: Rejected 2 record(s): missing body_mass_g
+2026-12-01T21:37:24 INFO penguin_etl.transform: Transformed 342 valid records into 5 summary rows (2 rejected)
+2026-12-01T21:37:24 INFO penguin_etl.load: Wrote 5 rows to output/summary.csv
+2026-12-01T21:37:24 INFO penguin_etl.load: Wrote 2 rows to output/rejected_records.csv
+2026-12-01T21:37:24 INFO penguin_etl.load: Wrote output/metrics.json
+2026-12-01T21:37:24 INFO penguin_etl: Run metrics: read=344 valid=342 rejected=2 summary_rows_written=5 database_rows_written=skipped elapsed=0.021s
+2026-12-01T21:37:24 INFO penguin_etl: Stage timings: extract=0.003s, transform=0.012s, load=0.005s
+2026-12-01T21:37:24 INFO penguin_etl: Pipeline finished; results are in /app/output
+exit status: 0
+
+species,island,penguin_count,mean_body_mass_kg
+Adelie,Biscoe,44,3.710
+Adelie,Dream,56,3.688
+Adelie,Torgersen,51,3.706
+Chinstrap,Dream,68,3.733
+Gentoo,Biscoe,123,5.076

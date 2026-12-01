@@ -1,0 +1,16 @@
+$ docker buildx imagetools inspect ghcr.io/ijgarrett/penguin-etl:1.0.0
+Name:      ghcr.io/ijgarrett/penguin-etl:1.0.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:853a63f2a2adbbc16b1e0773ac1f36e28b998c5b30f4c0ed7b572e4f0740e1ab
+           
+Manifests: 
+  Name:        ghcr.io/ijgarrett/penguin-etl:1.0.0@sha256:b465ed09096a66ac8c20907ceeb04078c1a639ac7f130ac1294e4901a742b87e
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/ijgarrett/penguin-etl:1.0.0@sha256:83fe306e59a225bdfed87528544e1bdd53239e13042d5b69316573971134acef
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:b465ed09096a66ac8c20907ceeb04078c1a639ac7f130ac1294e4901a742b87e
+    vnd.docker.reference.type:   attestation-manifest

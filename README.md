@@ -126,14 +126,14 @@ To use another MySQL server, such as the Class 04 RDS instance, set its host and
 |---|---|---|
 | Run metrics (read, rejected, written, elapsed time) | Done | [`results/docker-run.txt`](results/docker-run.txt), [`expected_output/metrics.json`](expected_output/metrics.json) |
 | Load into MySQL with credentials from env vars and `.env.example` | Done | [`results/compose-mysql-run.txt`](results/compose-mysql-run.txt), [`results/mysql-query.txt`](results/mysql-query.txt) |
-| Image `ghcr.io/ijgarrett/penguin-etl:1.0.0` on GitHub Container Registry | See guide | `results/ghcr-image.txt`, `results/ghcr-run.txt` |
+| Image `ghcr.io/ijgarrett/penguin-etl:1.0.0` on GitHub Container Registry ([public package](https://github.com/users/ijgarrett/packages/container/package/penguin-etl)) | Done | [`results/ghcr-image.txt`](results/ghcr-image.txt), [`results/ghcr-run.txt`](results/ghcr-run.txt) (run while logged out, with no local image) |
 | Cloud run on an EC2 instance | See guide | `results/ec2-run.txt`, `results/ec2-output/` |
 
-The commands for the registry and EC2 items are in [`docs/EXTRA_CREDIT.md`](docs/EXTRA_CREDIT.md).
+The steps for every item are in [`docs/EXTRA_CREDIT.md`](docs/EXTRA_CREDIT.md).
 
 ## Evidence of local runs
 
-[`results/`](results/) holds the saved output of the commands above: [`docker-build.txt`](results/docker-build.txt), [`docker-run.txt`](results/docker-run.txt) (pipeline run and output listed after the container exited), [`docker-test.txt`](results/docker-test.txt) (22 passed), [`docker-test-failure-check.txt`](results/docker-test-failure-check.txt), [`compose-mysql-run.txt`](results/compose-mysql-run.txt), [`mysql-query.txt`](results/mysql-query.txt), and [`metrics-with-mysql.json`](results/metrics-with-mysql.json).
+[`results/`](results/) holds the saved output of the commands above: [`docker-build.txt`](results/docker-build.txt), [`docker-run.txt`](results/docker-run.txt) (pipeline run and output listed after the container exited), [`docker-test.txt`](results/docker-test.txt) (22 passed), [`docker-test-failure-check.txt`](results/docker-test-failure-check.txt), [`compose-mysql-run.txt`](results/compose-mysql-run.txt), [`mysql-query.txt`](results/mysql-query.txt), [`metrics-with-mysql.json`](results/metrics-with-mysql.json), [`ghcr-image.txt`](results/ghcr-image.txt) (registry name, digest, platform), and [`ghcr-run.txt`](results/ghcr-run.txt) (run of the published image).
 
 ## Repository layout
 
